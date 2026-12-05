@@ -22,8 +22,22 @@ const CURRICULUM = {
   "Unit 5: Human Health, Nutrition and Disease",
   "Unit 6: Ecology"
 ],
-    "Chemistry":["Unit 1 - Add textbook unit name"],
-    "Physics":["Unit 1 - Add textbook unit name"],
+    "Chemistry":[
+      "Unit 1: Chemistry and Its Importance",
+      "Unit 2: Measurements and Scientific Methods",
+      "Unit 3: Structure of the Atom",
+      "Unit 4: Periodic Classification of Elements",
+      "Unit 5: Chemical Bonding"
+    ],
+    "Physics":[
+      "Unit 1: Physics and Human Society",
+      "Unit 2: Physical Quantities",
+      "Unit 3: Motion in a Straight Line",
+      "Unit 4: Force, Work, Energy and Power",
+      "Unit 5: Simple Machines",
+      "Unit 6: Mechanical Oscillation and Sound Wave",
+      "Unit 7: Temperature and Thermometry"
+    ],
     "History":["unit 1 add "],
     "Geography":["unit 1 add"],
     "Economics":["unit 1 add"]
@@ -147,18 +161,19 @@ function renderLesson(){
     <h3>${escapeHTML(s.unit)}</h3>
 
     <div class="lesson-content">
-      <h4>About this unit</h4>
-      <p>This is the study-material area for <b>${escapeHTML(s.unit)}</b>. Add your textbook notes, definitions, formulas, worked examples and diagrams here as you build your content.</p>
-
-      <h4>Suggested study method</h4>
-      <ul>
-        <li>Read the textbook explanation carefully.</li>
-        <li>Write important terms and definitions in your own notes.</li>
-        <li>Study examples and diagrams.</li>
-        <li>Try practice questions after reviewing the topic.</li>
-      </ul>
-
-      <p><b>Questions currently added for this unit:</b> ${qs.length}. Add more in <code>js/questions.js</code>.</p>
+      ${(typeof STUDY_NOTES !== "undefined" && STUDY_NOTES[s.grade] && STUDY_NOTES[s.grade][s.subject] && STUDY_NOTES[s.grade][s.subject][s.unit])
+        ? `${STUDY_NOTES[s.grade][s.subject][s.unit]}
+           <p class="note-question-count"><b>Practice questions available for this unit:</b> ${qs.length} (10 Easy, 10 Medium, 10 Hard).</p>`
+        : `<h4>About this unit</h4>
+           <p>This is the study-material area for <b>${escapeHTML(s.unit)}</b>. Add your textbook notes, definitions, formulas, worked examples and diagrams here as you build your content.</p>
+           <h4>Suggested study method</h4>
+           <ul>
+             <li>Read the textbook explanation carefully.</li>
+             <li>Write important terms and definitions in your own notes.</li>
+             <li>Study examples and diagrams.</li>
+             <li>Try practice questions after reviewing the topic.</li>
+           </ul>
+           <p><b>Questions currently added for this unit:</b> ${qs.length}. Add more in <code>js/questions.js</code>.</p>`}
     </div>
 
     <div class="lesson-actions">
